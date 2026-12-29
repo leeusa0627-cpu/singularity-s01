@@ -728,6 +728,21 @@ img, video { max-width: 100%; height: auto; }
 
 iframe#nl-badge-frame { display: none !important; }
 
+</style><style id="tech-bg">
+body{background:#020617 !important;color:#e2e8f0 !important;overflow-x:hidden;}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(900px 520px at 15% 10%,rgba(14,165,233,.38),transparent 60%),radial-gradient(820px 520px at 88% 22%,rgba(99,102,241,.32),transparent 60%),radial-gradient(720px 620px at 50% 95%,rgba(34,211,238,.20),transparent 60%),linear-gradient(180deg,#020617,#0a1628 55%,#020617);animation:aurora 18s ease-in-out infinite alternate;}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(56,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);animation:gridflow 14s linear infinite;}
+@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) scale(1);}50%{transform:translate3d(2%,2%,0) scale(1.06);}100%{transform:translate3d(-1%,3%,0) scale(1.03);}}
+@keyframes gridflow{from{background-position:0 0,0 0;}to{background-position:0 44px,44px 0;}}
+section{background:transparent !important;}
+header{background:rgba(2,6,23,.78) !important;border-color:rgba(56,189,248,.25) !important;}
+.bg-white,.glass-card{background:rgba(15,23,42,.62) !important;backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,.22) !important;box-shadow:0 0 32px rgba(14,165,233,.12) !important;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;}
+.bg-white:hover,.glass-card:hover{border-color:rgba(56,189,248,.55) !important;box-shadow:0 0 44px rgba(14,165,233,.28) !important;transform:translateY(-3px);}
+.text-brand-navy,.text-slate-900,.text-slate-800,.text-slate-700{color:#f1f5f9 !important;}
+.text-slate-600,.text-slate-500{color:#a8bdd3 !important;}
+.border-slate-200,.border-slate-100{border-color:rgba(56,189,248,.18) !important;}
+input,textarea,select{background:rgba(2,6,23,.6) !important;color:#f1f5f9 !important;border-color:rgba(56,189,248,.3) !important;}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none;}}
 </style></head>
 <body class="bg-brand-ice text-brand-navy antialiased selection:bg-brand-sky selection:text-white">
 
@@ -1319,4 +1334,47 @@ iframe#nl-badge-frame { display: none !important; }
     
 
 
-</body></html>
+<script id="site-js">
+const editions={
+ standard:{badge:"STANDARD EDITION",color:"#38bdf8",glow:"rgba(56,189,248,.45)",desc:"冰藍氛圍燈效｜基礎全身平衡控制與日常語音交互，適合科技體驗與展示。"},
+ family:{badge:"FAMILY EDITION",color:"#fbbf24",glow:"rgba(251,191,36,.45)",desc:"暖金氛圍燈效｜智能伴學輔導、故事互動與柔和安全模式，適合家庭日常陪伴。"},
+ pro:{badge:"PRO EDITION",color:"#a78bfa",glow:"rgba(167,139,250,.50)",desc:"紫電氛圍燈效｜高動態運動、進階力控與科研開發接口，適合實驗室與專業展示。"}
+};
+document.querySelectorAll(".edition-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const d=editions[btn.dataset.edition]; if(!d) return;
+  document.querySelectorAll(".edition-btn").forEach(b=>{b.classList.remove("bg-white","text-brand-navy","shadow-sm","font-bold");b.classList.add("text-slate-600","font-medium");b.style.background="";b.style.color="";});
+  btn.classList.add("font-bold"); btn.style.background=d.color; btn.style.color="#020617";
+  document.getElementById("edition-badge").textContent=d.badge;
+  document.getElementById("edition-badge").style.color=d.color;
+  document.getElementById("edition-desc").textContent=d.desc;
+  document.getElementById("robot-glow").style.background=d.glow;
+  document.getElementById("robot-eyes").setAttribute("stroke",d.color);
+  document.getElementById("robot-core-glow").setAttribute("fill",d.color);
+  document.getElementById("robot-stage").style.boxShadow="inset 0 0 80px "+d.glow;
+ });
+});
+document.querySelectorAll(".faq-toggle").forEach(t=>t.addEventListener("click",()=>{
+ const item=t.closest(".faq-item"), open=item.classList.contains("active");
+ document.querySelectorAll(".faq-item").forEach(i=>i.classList.remove("active"));
+ if(!open) item.classList.add("active");
+}));
+const mm=document.getElementById("mobile-menu");
+document.getElementById("mobile-menu-btn")?.addEventListener("click",()=>mm.classList.toggle("hidden"));
+mm?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mm.classList.add("hidden")));
+const modal=document.getElementById("booking-modal");
+const openModal=()=>{modal.classList.remove("hidden");modal.classList.add("flex");};
+const closeModal=()=>{modal.classList.add("hidden");modal.classList.remove("flex");};
+document.querySelectorAll("button").forEach(b=>{if(b.textContent.includes("預約體驗"))b.addEventListener("click",openModal);});
+modal.querySelector('[aria-label="關閉彈窗"]')?.addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+modal.querySelector("form")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("booking-name").value||"同學";
+ const ver=modal.querySelector('input[name="version"]:checked')?.value||"標準版";
+ document.getElementById("booking-summary").textContent=name+"，你已模擬預約 S-01「"+ver+"」體驗。";
+ document.getElementById("booking-form-view").classList.add("hidden");
+ document.getElementById("booking-success-view").classList.remove("hidden");
+});
+document.querySelectorAll("#booking-success-view button").forEach(b=>b.addEventListener("click",closeModal));
+</script></body></html>
